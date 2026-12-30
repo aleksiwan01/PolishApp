@@ -7,6 +7,7 @@ A toddler- and preschool-friendly (ages 2–4) Polish vocabulary & letters web a
 - **Polskie Literki** — Dedicated spotlight on the 9 Polish diacritic letters (**ą, ć, ę, ł, ń, ó, ś, ź, ż**) + the full 32-letter Polish alphabet, plus two interactive listening/matching mini-games.
 - **Pary! (Picture Pairs)** — Gentle 3-, 4-, or 6-pair memory match that speaks every Polish word aloud as cards flip.
 - **Słowa (Explore & Repeat)** — Tap-to-hear picture boards with normal speed, slow turtle mode (`🐢 Wolniej`), and fun everyday Polish sentences (`💬 Zdanie`).
+- **Zdania! (Sentence Builder)** — Touch drag-and-drop Polish sentence builder where pressing any word magnet speaks it aloud and dropping words into slots `1 / 2 / 3` builds full spoken Polish sentences.
 - **Rodzice (Parent Settings)** — Hold the gear icon on the home screen for ~1.1s to unlock voice selection, speech speed, 2-card Toddler Easy Mode, English hints toggle, sound effects toggle, and star reset.
 
 ## Polish Voice Pack

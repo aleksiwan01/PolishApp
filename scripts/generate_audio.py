@@ -17,15 +17,38 @@ import {
   POLISH_LETTERS,
   PRAISE_PHRASES,
   STICKERS,
+  SENTENCES,
   UI_PHRASES,
   formatWherePrompt,
   formatThatIsPrompt,
   formatLetterPrompt,
   formatWhichHasLetterPrompt,
+  formatSentenceText,
 } from './src/data/polishData.ts';
 
 const items = [];
-const add = (id, text) => items.push({ id, text });
+const seen = new Set();
+const add = (id, text) => {
+  const key = text.trim().toLowerCase().replace(/\\s+/g, ' ');
+  if (seen.has(key)) return;
+  seen.add(key);
+  items.push({ id, text });
+};
+
+const slug = (text) =>
+  text
+    .toLowerCase()
+    .replaceAll('ą', 'a')
+    .replaceAll('ć', 'c')
+    .replaceAll('ę', 'e')
+    .replaceAll('ł', 'l')
+    .replaceAll('ń', 'n')
+    .replaceAll('ó', 'o')
+    .replaceAll('ś', 's')
+    .replaceAll('ź', 'z')
+    .replaceAll('ż', 'z')
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '');
 
 for (const w of WORDS) {
   add(`w_${w.id}`, w.word);
@@ -37,6 +60,11 @@ for (const w of WORDS) {
 POLISH_LETTERS.forEach((l, i) => {
   add(`l_${i}`, formatLetterPrompt(l));
   add(`lq_${i}`, formatWhichHasLetterPrompt(l));
+});
+
+SENTENCES.forEach((s) => {
+  add(`sb_${s.id}`, formatSentenceText(s));
+  s.words.forEach((word) => add(`sbw_${slug(word)}`, word.toLowerCase()));
 });
 
 PRAISE_PHRASES.forEach((p, i) => add(`p_${i}`, p));

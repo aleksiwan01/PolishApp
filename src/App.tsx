@@ -8,8 +8,9 @@ import { SettingsIcon, SowkaMascot } from './components/Icons';
 import { LettersMode } from './components/LettersMode';
 import { PairsGame } from './components/PairsGame';
 import { ParentSheet } from './components/ParentSheet';
+import { SentenceBuilder } from './components/SentenceBuilder';
 
-type Screen = 'home' | 'find' | 'letters' | 'pairs' | 'explore';
+type Screen = 'home' | 'find' | 'letters' | 'pairs' | 'explore' | 'sentences';
 
 const HOLD_TO_OPEN_MS = 1100;
 
@@ -156,6 +157,17 @@ export function App() {
     );
   }
 
+  if (screen === 'sentences') {
+    return (
+      <SentenceBuilder
+        settings={progress.settings}
+        totalStars={progress.stars}
+        onEarnStar={handleEarnStar}
+        onBack={() => handleOpenScreen('home')}
+      />
+    );
+  }
+
   const unlockedCount = STICKERS.filter((s) => progress.stars >= s.starsRequired).length;
 
   return (
@@ -251,6 +263,18 @@ export function App() {
           <span className="mode-tile-badge">🗣️</span>
           <span className="mode-tile-title">Słowa</span>
           <span className="mode-tile-desc">Obrazki, dźwięki i zdania</span>
+        </button>
+
+        <button
+          type="button"
+          className="mode-tile mode-tile-sentences"
+          onClick={() => handleOpenScreen('sentences')}
+        >
+          <span className="mode-tile-badge">🧩</span>
+          <div className="mode-tile-wide-text">
+            <span className="mode-tile-title">Zdania!</span>
+            <span className="mode-tile-desc">Posłuchaj i ułóż słowa w zdanie</span>
+          </div>
         </button>
       </nav>
 

@@ -41,6 +41,15 @@ export interface StickerReward {
   title: string;
 }
 
+export interface SentenceItem {
+  id: string;
+  words: [string, string, string];
+  scene: string;
+  english: string;
+  accent: string;
+  softBg: string;
+}
+
 export const POLISH_DIACRITICS = new Set([
   'ą', 'ć', 'ę', 'ł', 'ń', 'ó', 'ś', 'ź', 'ż',
   'Ą', 'Ć', 'Ę', 'Ł', 'Ń', 'Ó', 'Ś', 'Ź', 'Ż',
@@ -172,6 +181,33 @@ export const STICKERS: StickerReward[] = [
   { id: 'crown', starsRequired: 30, emoji: '👑', title: 'Mistrzyni Słówek' },
 ];
 
+export const SENTENCES: SentenceItem[] = [
+  { id: 'kot_mleko', words: ['Kot', 'pije', 'mleko'], scene: '🐱 🥛', english: 'The cat drinks milk', accent: '#F07D2D', softBg: '#FFF3E4' },
+  { id: 'pies_pilka', words: ['Pies', 'lubi', 'piłkę'], scene: '🐶 ⚽', english: 'The dog likes the ball', accent: '#1282A2', softBg: '#E5F5FA' },
+  { id: 'zaba_skacze', words: ['Żaba', 'skacze', 'wysoko'], scene: '🐸 ⬆️', english: 'The frog jumps high', accent: '#129B75', softBg: '#E6F9F2' },
+  { id: 'krolik_jablko', words: ['Królik', 'je', 'jabłko'], scene: '🐰 🍎', english: 'The rabbit eats an apple', accent: '#E8486B', softBg: '#FFEAF0' },
+  { id: 'slon_traba', words: ['Słoń', 'ma', 'trąbę'], scene: '🐘 ✨', english: 'The elephant has a trunk', accent: '#8A56E2', softBg: '#F3EBFF' },
+  { id: 'slimak_domek', words: ['Ślimak', 'ma', 'domek'], scene: '🐌 🏠', english: 'The snail has a little house', accent: '#129B75', softBg: '#E6F9F2' },
+  { id: 'krowa_mleko', words: ['Krowa', 'daje', 'mleko'], scene: '🐮 🥛', english: 'The cow gives milk', accent: '#D68C09', softBg: '#FFF7DE' },
+  { id: 'kaczka_woda', words: ['Kaczka', 'lubi', 'wodę'], scene: '🦆 💧', english: 'The duck likes water', accent: '#1982C4', softBg: '#E8F4FC' },
+  { id: 'swinka_chleb', words: ['Świnka', 'je', 'chleb'], scene: '🐷 🍞', english: 'The piggy eats bread', accent: '#E8486B', softBg: '#FFEAF0' },
+  { id: 'mis_lody', words: ['Miś', 'lubi', 'lody'], scene: '🧸 🍦', english: 'Teddy likes ice cream', accent: '#F07D2D', softBg: '#FFF3E4' },
+  { id: 'ryba_plywa', words: ['Ryba', 'pływa', 'szybko'], scene: '🐟 💨', english: 'The fish swims fast', accent: '#1982C4', softBg: '#E8F4FC' },
+  { id: 'motyl_lata', words: ['Motyl', 'lata', 'wysoko'], scene: '🦋 ☁️', english: 'The butterfly flies high', accent: '#8A56E2', softBg: '#F3EBFF' },
+  { id: 'slonce_swieci', words: ['Słońce', 'świeci', 'jasno'], scene: '☀️ ✨', english: 'The sun shines brightly', accent: '#D68C09', softBg: '#FFF7DE' },
+  { id: 'ksiezyc_noca', words: ['Księżyc', 'świeci', 'nocą'], scene: '🌙 ✨', english: 'The moon shines at night', accent: '#6B5CE7', softBg: '#EFEDFF' },
+  { id: 'tecza_kolory', words: ['Tęcza', 'ma', 'kolory'], scene: '🌈 🎨', english: 'The rainbow has colours', accent: '#E8486B', softBg: '#FFEAF0' },
+  { id: 'auto_jedzie', words: ['Auto', 'jedzie', 'szybko'], scene: '🚗 💨', english: 'The car drives fast', accent: '#F07D2D', softBg: '#FFF3E4' },
+  { id: 'samolot_leci', words: ['Samolot', 'leci', 'wysoko'], scene: '✈️ ☁️', english: 'The plane flies high', accent: '#1282A2', softBg: '#E5F5FA' },
+  { id: 'lodka_plynie', words: ['Łódka', 'płynie', 'daleko'], scene: '⛵ 🌊', english: 'The boat sails far', accent: '#1982C4', softBg: '#E8F4FC' },
+  { id: 'banan_zolty', words: ['Banan', 'jest', 'żółty'], scene: '🍌 💛', english: 'The banana is yellow', accent: '#D68C09', softBg: '#FFF7DE' },
+  { id: 'truskawka_slodka', words: ['Truskawka', 'jest', 'słodka'], scene: '🍓 ❤️', english: 'The strawberry is sweet', accent: '#E8486B', softBg: '#FFEAF0' },
+  { id: 'lody_zimne', words: ['Lody', 'są', 'zimne'], scene: '🍦 ❄️', english: 'Ice cream is cold', accent: '#1282A2', softBg: '#E5F5FA' },
+  { id: 'kon_biegnie', words: ['Koń', 'biegnie', 'szybko'], scene: '🐴 💨', english: 'The horse runs fast', accent: '#C46D28', softBg: '#FDF1E5' },
+  { id: 'paczek_slodki', words: ['Pączek', 'jest', 'słodki'], scene: '🍩 ✨', english: 'The donut is sweet', accent: '#E0569C', softBg: '#FFEAF5' },
+  { id: 'kwiat_pachnie', words: ['Kwiat', 'pięknie', 'pachnie'], scene: '🌸 ✨', english: 'The flower smells lovely', accent: '#129B75', softBg: '#E6F9F2' },
+];
+
 export const UI_PHRASES = {
   welcome: 'Cześć! Jestem Sówka! Pobawmy się po polsku!',
   testVoice: 'Cześć! Pobawmy się polskimi słówkami i literkami!',
@@ -181,8 +217,13 @@ export const UI_PHRASES = {
   starFind: 'Brawo! Znalazłaś wszystkie! Zdobyłaś gwiazdkę!',
   starLetters: 'Brawo! Świetnie znasz polskie literki!',
   starPairs: 'Brawo! Znalazłaś wszystkie pary! Zdobyłaś gwiazdkę!',
+  starSentences: 'Brawo! Świetnie układasz polskie zdania!',
   newSticker: 'Brawo! Zdobyłaś nową naklejkę!',
 } as const;
+
+export function formatSentenceText(sentence: SentenceItem): string {
+  return `${sentence.words.join(' ')}!`;
+}
 
 export function formatWherePrompt(item: WordItem): string {
   return item.isPlural ? `Gdzie są ${item.word}?` : `Gdzie jest ${item.word}?`;
